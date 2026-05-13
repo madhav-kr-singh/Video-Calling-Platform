@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #111128; }
+  ::-webkit-scrollbar-thumb { background: #3a3a6a; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #6c63ff; }
+}
+
+@layer utilities {
+  .emoji-float {
+    animation: emojiFloat 2.5s ease-out forwards;
+  }
+  .recording-pulse {
+    animation: recPulse 1s ease-in-out infinite;
+  }
+  @keyframes emojiFloat {
+    0%   { transform: translateY(0) scale(1);   opacity: 1; }
+    60%  { transform: translateY(-80px) scale(1.4); opacity: 0.7; }
+    100% { transform: translateY(-140px) scale(0.8); opacity: 0; }
+  }
+  @keyframes recPulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.2; }
+  }
+}
